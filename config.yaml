@@ -1,0 +1,26 @@
+api:
+  base_url: "https://www.nseindia.com"
+  timeout: 30
+  max_retries: 3
+  retry_delay: 1.0
+
+logging:
+  level: "INFO"
+  file: "stock_analyzer.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+filters:
+  min_price_change_threshold: 1.0
+  min_volume_threshold: 100000
+  volume_percentile: 90.0
+  max_results: 50
+
+analysis:
+  enable_fundamental: true
+  enable_technical: true
+  enable_corporate_actions: true
+  rsi_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  moving_avg_periods: [20, 50]
